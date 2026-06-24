@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="upload-section">
+    <h3>Create a New Post</h3>
+    <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column;">
+        <input type="file" name="image" accept="image/*" required>
+        <input type="text" name="caption" placeholder="Write a caption...">
+        <button type="submit">Share</button>
+    </form>
+</div>
+
+<div class="feed-section">
+    {% for post in posts %}
+        <div class="post-card">
+            
+            <div class="post-header">
+                <img src="{{ url_for('static', filename='uploads/' + post.author.profile_pic) }}" class="post-header-avatar" alt="Avatar">
+                <a href="{{ url_for('profile', username=post.author.username) }}">
+                    {{ post.author.username }}
+                </a>
+            </div>
+            
+            <img src="{{ url_for('static', filename='uploads/' + post.image_filename) }}" class="post-image" alt="Post Image">
+            
+            <div class="post-actions">
+                <form action="{{ url_for('like_post', post_id=post.id) }}" method="POST" style="display: inline;">
+                    <button type="submit" class="action-btn">
+                        {% if session.get('user_id') in post.likes|map(attribute='user_id') %}
+                            <span class="heart-icon liked">❤️</span>
+                        {% else %}
+                            <span class="heart-icon">🤍</span>
+                        {% endif %}
+                    </button>
+                </form>
+                <div class="likes-count">{{ post.likes|length }} likes</div>
+            </div>
+            
+            <div class="post-caption">
+                <a href="{{ url_for('profile', username=post.author.username) }}">
+                    <strong>{{ post.author.username }}</strong>
+                </a> 
+                {{ post.caption }}
+            </div>
+            
+            <div class="comments-section">
+                {% for comment in post.comments %}
+                    <div class="comment-item">
+                        <a href="{{ url_for('profile', username=comment.user.username) }}">
+                            <strong>{{ comment.user.username }}</strong>
+                        </a>
+                        {{ comment.text }}
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <div class="add-comment">
+                <form action="{{ url_for('add_comment', post_id=post.id) }}" method="POST" style="display: flex; width: 100%;">
+                    <input type="text" name="text" placeholder="Add a comment..." required class="comment-input">
+                    <button type="submit" class="post-comment-btn">Post</button>
+                </form>
+            </div>
+            
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 50px; color: #8e8e8e;">
+            <h2>Welcome to Flaskstagram</h2>
+            <p>No posts yet. Be the first to share a photo!</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

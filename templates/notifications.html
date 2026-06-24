@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="background: #000000; border: 1px solid #262626; padding: 20px; border-radius: 8px; min-height: 400px;">
+    <h2 style="color: #f5f5f5; margin-top: 0;">Notifications</h2>
+    
+    <div style="margin-top: 30px; border-bottom: 1px solid #262626; padding-bottom: 15px;">
+        <h4 style="color: #f5f5f5; margin: 0 0 15px 0;">This Month</h4>
+        
+        <div style="display: flex; align-items: center;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: #262626; display: flex; align-items: center; justify-content: center; margin-right: 15px; font-size: 20px;">
+                👋
+            </div>
+            <div style="color: #f5f5f5; font-size: 14px;">
+                Welcome to Flaskstagram! Start sharing photos and searching for friends.
+            </div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; color: #8e8e8e; margin-top: 50px; font-size: 14px;">
+        No new notifications.
+    </div>
+</div>
+{% endblock %}

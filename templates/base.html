@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flaskstagram</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dark-theme">
+    <div class="app-layout">
+        
+        {% if session.get('user_id') %}
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <a href="{{ url_for('index') }}" class="brand-logo">Flaskstagram</a>
+            </div>
+            
+            <div class="sidebar-links">
+                <a href="{{ url_for('index') }}">
+                    <span class="icon">🏠</span> Home
+                </a>
+                <a href="{{ url_for('search') }}">
+                    <span class="icon">🔍</span> Search
+                </a>
+                <a href="{{ url_for('messages') }}">
+                    <span class="icon">💬</span> Messages
+                </a>
+                <a href="{{ url_for('notifications') }}">
+                    <span class="icon">❤️</span> Notifications
+                </a>
+                <a href="{{ url_for('profile', username=session.username) }}">
+                    <span class="icon">👤</span> Profile
+                </a>
+                <a href="{{ url_for('logout') }}">
+                    <span class="icon">🚪</span> Logout
+                </a>
+            </div>
+        </nav>
+        {% endif %}
+
+        <main class="{% if session.get('user_id') %}main-content{% else %}auth-content{% endif %}">
+            <div class="feed-container" style="{% if not session.get('user_id') %}display: flex; flex-direction: column; align-items: center; width: 100%;{% endif %}">
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <ul class="flashes">
+                        {% for message in messages %}
+                            <li>{{ message }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+        
+    </div>
+</body>
+</html>

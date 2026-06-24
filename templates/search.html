@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="background: #000000; border: 1px solid #262626; padding: 20px; border-radius: 8px;">
+    <h2 style="color: #f5f5f5; margin-top: 0;">Search Users</h2>
+    
+    <form action="{{ url_for('search') }}" method="GET" style="display: flex; gap: 10px; margin-bottom: 20px;">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search by username..." style="flex-grow: 1; margin: 0;">
+        <button type="submit" style="width: auto; margin: 0; padding: 8px 20px;">Search</button>
+    </form>
+
+    <div class="search-results">
+        {% if query and not users %}
+            <p style="color: #8e8e8e; text-align: center; margin-top: 30px;">No users found matching "{{ query }}".</p>
+        {% endif %}
+        
+        {% for u in users %}
+            <div style="display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid #262626;">
+                <img src="{{ url_for('static', filename='uploads/' + u.profile_pic) }}" style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover; margin-right: 15px; border: 1px solid #262626;">
+                <a href="{{ url_for('profile', username=u.username) }}" style="color: #f5f5f5; text-decoration: none; font-weight: 600; flex-grow: 1;">{{ u.username }}</a>
+                <a href="{{ url_for('profile', username=u.username) }}" class="edit-btn">View Profile</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

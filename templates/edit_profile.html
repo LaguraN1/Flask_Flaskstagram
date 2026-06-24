@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-box">
+    <h2>Edit Profile</h2>
+    <form action="{{ url_for('edit_profile') }}" method="POST" enctype="multipart/form-data">
+        <div style="text-align: left; margin: 10px 5%;">
+            <label><strong>Profile Picture:</strong></label><br>
+            <input type="file" name="profile_pic" accept="image/*">
+        </div>
+        
+        <div style="text-align: left; margin: 10px 5%;">
+            <label><strong>Bio:</strong></label><br>
+            <input type="text" name="bio" value="{{ user.bio }}" placeholder="Write something about yourself...">
+        </div>
+        
+        <button type="submit" style="margin-top: 15px;">Save Changes</button>
+    </form>
+</div>
+{% endblock %}
